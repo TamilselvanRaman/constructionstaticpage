@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C&A — Creating a Brighter Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+/* ================= VARIABLES ================= */
+:root {
+  --bg: #F7F4EE;
+  --bg-alt: #F0ECE3;
+  --black: #131313;
+  --black-soft: #1c1c1c;
+  --yellow: #EFA939;
+  --yellow-dark: #E2962A;
+  --text: #171717;
+  --text-muted: #6f6c66;
+  --text-on-black: #f4f2ec;
+  --text-on-black-muted: #b9b6ae;
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --container: 1200px;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.accent { color: var(--yellow); font-weight: 700; }
+
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  white-space: nowrap;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: #171310;
+  border-color: var(--yellow);
+  box-shadow: 0 8px 24px rgba(239,169,57,0.25);
+}
+.btn-yellow:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--black);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.btn-yellow:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: #d8d4ca;
+}
+.btn-outline:hover {
+  background: var(--black);
+  border-color: var(--black);
+  color: #fff;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.btn-outline:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Specific styling for outline button in hero overlay */
+.hero-btn-row .btn-outline {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-btn-row .btn-outline:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: var(--black) !important;
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.2);
+}
+
+/* ================= HEADER ================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+  background: transparent;
+}
+
+.site-header.scrolled {
+  background: rgba(247, 244, 238, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  padding: 14px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--black);
+}
+
+.logo-dots { display: flex; }
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: -3px;
+  border: 1.5px solid #fff;
+}
+.dot:first-child { margin-left: 0; }
+.dot-blue { background: #3E6BE0; }
+.dot-red { background: #E64B3E; }
+.dot-yellow { background: #F4C445; }
+.dot-green { background: #3CAE6B; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.4s ease;
+}
+.main-nav a {
+  position: relative;
+  transition: color 0.25s ease;
+  color: rgba(255,255,255,0.85);
+}
+.main-nav a:hover, .main-nav a.active { color: #fff; }
+
+/* When scrolled — switch nav to dark */
+.site-header.scrolled .main-nav { color: var(--text-muted); }
+.site-header.scrolled .main-nav a { color: var(--text-muted); }
+.site-header.scrolled .main-nav a:hover,
+.site-header.scrolled .main-nav a.active { color: var(--black); }
+
+/* Logo white on hero */
+.logo { color: #fff; transition: color 0.4s ease; }
+.site-header.scrolled .logo { color: var(--black); }
+
+.header-cta {
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+}
+
+/* Header badge dropdowns */
+.header-badge-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin-top 0.4s ease;
+  width: 100%;
+}
+
+.site-header.scrolled .header-badge-content {
+  max-height: 60px;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+
+
+.badge-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.header-panel-right .badge-flex {
+  justify-content: flex-end;
+}
+
+.avatar-group {
+  display: flex;
+  align-items: center;
+}
+.avatar-group img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  margin-left: -6px;
+}
+.avatar-group img:first-child { margin-left: 0; }
+
+.flag-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.flag-group img {
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* ================= HERO ================= */
+@keyframes kenBurns {
+  0%   { transform: scale(1.12); }
+  100% { transform: scale(1.0); }
+}
+@keyframes heroFadeUp {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroBadgePop {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero {
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+}
+
+/* Full screen hero image container */
+.hero-image-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  border-radius: 0;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.hero-image-container > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.52);
+  animation: kenBurns 7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  transform-origin: center center;
+}
+
+/* Gradient overlay */
+.hero-image-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.05) 35%,
+    rgba(0,0,0,0.5) 100%
+  );
+  z-index: 1;
+}
+
+/* Centered overlay content */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.hero-heading {
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1.08;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 36px;
+  letter-spacing: -0.02em;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+}
+
+.hero-heading .accent { color: var(--yellow); }
+
+.hero-btn-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.7s both;
+}
+
+/* V-shape cutout mask at top-center of hero image */
+.hero-image-v-mask {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 36px;
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 5;
+}
+
+/* Hero badge pills */
+.hero-badge-pill {
+  position: absolute;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 999px;
+}
+
+.hero-badge-pill .avatar-group {
+  display: flex;
+  align-items: center;
+}
+.hero-badge-pill .avatar-group img {
+  width: 36px;
+  height: 48px; /* tall capsule shape */
+  border-radius: 18px; /* capsule */
+  border: 2.5px solid #fff;
+  margin-left: -12px;
+  object-fit: cover;
+}
+.hero-badge-pill .avatar-group img:first-child {
+  margin-left: 0;
+}
+
+.flag-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.flag-bar {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.flag-bar-red { background: #FF9933; }   /* Indian Saffron */
+.flag-bar-blue { background: #ffffff; border: 1px solid #ccc; } /* Indian White */
+.flag-bar-green { background: #138808; } /* Indian Green */
+
+.hero-image-wrapper {
+  position: relative;
+}
+
+
+/* ================= ABOUT ================= */
+.about {
+  padding: 80px 0 100px;
+}
+
+.partner-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 70px;
+}
+.partner-row .dot {
+  width: 22px;
+  height: 22px;
+  border: none;
+  margin-left: 0;
+}
+
+.eyebrow-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--yellow-dark);
+  margin-bottom: 12px;
+}
+.eyebrow-label.light { color: var(--yellow); }
+
+/* 3-Column About Grid */
+.about-grid-3col {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-col-left h2 {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  margin-bottom: 20px;
+}
+
+.about-col-left p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* CEO Profile Card */
+.ceo-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ceo-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ceo-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black);
+}
+.ceo-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.about-col-center {
+  display: flex;
+  justify-content: center;
+}
+
+.about-image-tall {
+  width: 100%;
+  max-width: 380px;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.about-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-card {
+  position: relative;
+  padding-top: 16px;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--yellow);
+}
+
+.about-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ================= SERVICES ================= */
+.services {
+  padding: 60px 0 100px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+.section-heading h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  margin-bottom: 16px;
+}
+.section-heading p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.services-carousel-wrapper {
+  position: relative;
+}
+
+.services-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 40px 0 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.services-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.services-grid-5col {
+  display: flex;
+  gap: 16px;
+  padding: 40px 0 20px;
+  min-width: max-content;
+}
+
+.service-card {
+  position: relative;
+  border-radius: 40px;
+  overflow: hidden;
+  aspect-ratio: 3/4.6;
+  background: #eae6db;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 0 0 220px; /* fixed width for each carousel card */
+  scroll-snap-align: start;
+}
+
+.service-card:nth-child(odd) {
+  top: -24px;
+}
+
+.service-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  transform: scale(1.02);
+}
+
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card:hover img {
+  transform: scale(1.08);
+}
+
+
+
+.card-label {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: #fff;
+  color: var(--black);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-align: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  width: calc(100% - 36px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 2;
+}
+
+/* ================= WHY CHOOSE ================= */
+.why-choose {
+  padding-bottom: 80px;
+}
+
+/* Raised center tab dark container */
+.why-box {
+  background: var(--black);
+  color: var(--text-on-black);
+  border-radius: var(--radius-xl);
+  padding: 0 56px 64px;
+  position: relative;
+  margin-top: 60px;
+}
+
+.why-box-tab {
+  background: var(--black);
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 24px 64px 24px;
+  border-radius: 28px 28px 0 0;
+  text-align: center;
+  width: 70%;
+  max-width: 680px;
+}
+
+.why-box-tab::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -24px;
+  width: 24px;
+  height: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 12px 12px 0 12px var(--black);
+  pointer-events: none;
+}
+
+.why-box-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -24px;
+  width: 24px;
+  height: 24px;
+  border-bottom-left-radius: 24px;
+  box-shadow: -12px 12px 0 12px var(--black);
+  pointer-events: none;
+}
+
+.why-box-tab h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.why-box-tab p {
+  color: var(--text-on-black-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding-top: 140px;
+  margin-bottom: 48px;
+}
+
+.why-item {
+  padding: 8px 0;
+}
+
+.why-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--yellow);
+  margin-bottom: 24px;
+}
+.why-icon svg { width: 100%; height: 100%; }
+
+.why-item h3 { font-size: 1.15rem; margin-bottom: 12px; font-weight: 700; }
+.why-item p { color: var(--text-on-black-muted); font-size: 0.88rem; line-height: 1.6; }
+
+/* Custom Why Choose Bottom Cutout */
+.why-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--bg);
+  padding: 16px 28px 0 0;
+  border-radius: 0 24px 0 0;
+}
+
+.why-footer::before {
+  content: '';
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-bottom-left-radius: 24px;
+  box-shadow: -12px 12px 0 12px var(--bg);
+  pointer-events: none;
+}
+
+.why-footer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -24px;
+  width: 24px;
+  height: 24px;
+  border-bottom-left-radius: 24px;
+  box-shadow: -12px 12px 0 12px var(--bg);
+  pointer-events: none;
+}
+
+.why-footer-btn {
+  padding: 12px 24px;
+  font-size: 0.85rem;
+}
+
+.why-footer-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 260px;
+  font-weight: 500;
+}
+
+/* Spacer inside box for layout height */
+.why-box-spacer {
+  height: 36px;
+}
+
+/* ================= PORTFOLIO – HoverExpand ================= */
+.portfolio {
+  padding: 40px 0 100px;
+}
+
+.hover-expand-grid {
+  display: flex;
+  gap: 12px;
+  height: 380px;
+  margin-bottom: 48px;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.he-card {
+  position: relative;
+  flex: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 60px;
+}
+
+.hover-expand-grid:hover .he-card {
+  flex: 0.4;
+}
+
+.hover-expand-grid .he-card:hover {
+  flex: 4;
+}
+
+.he-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.he-card:hover img {
+  transform: scale(1.04);
+}
+
+.he-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+  text-align: center;
+}
+
+.he-card:hover .he-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.he-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.he-card:hover .he-card-overlay {
+  opacity: 1;
+}
+
+.portfolio-cta { text-align: center; }
+
+/* ================= FAQ ================= */
+.faq {
+  padding-bottom: 80px;
+}
+
+.faq-box {
+  background: var(--black);
+  color: var(--text-on-black);
+  border-radius: 24px;
+  position: relative;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  padding: 48px 48px 40px;
+}
+
+.faq-left {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.faq-left h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text-on-black);
+}
+
+.faq-left .eyebrow-label.light {
+  font-size: 0.72rem;
+}
+
+.faq-left p {
+  color: var(--text-on-black-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.faq-btn {
+  align-self: flex-start;
+  padding: 10px 24px;
+  font-size: 0.82rem;
+}
+
+/* FAQ accordion items — clean line style */
+.faq-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.faq-item:first-child {
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: none;
+  border: none;
+  color: var(--text-on-black);
+  text-align: left;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 16px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.faq-question:hover { color: var(--yellow); }
+
+.faq-q-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--yellow);
+  opacity: 0.8;
+  min-width: 28px;
+  flex-shrink: 0;
+}
+
+.faq-q-text {
+  flex: 1;
+}
+
+.faq-icon-box {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: background 0.3s, color 0.3s, transform 0.3s, border-color 0.3s;
+}
+
+.faq-item.open .faq-icon-box {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #171310;
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.35s ease;
+  padding: 0 0 0 28px;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding: 0 0 16px 28px;
+}
+
+.faq-answer p {
+  color: var(--text-on-black-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form-section {
+  padding: 60px 0 100px;
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+  padding: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.contact-info-col h2 {
+  font-size: 2.3rem;
+  margin-bottom: 16px;
+  color: var(--black);
+}
+
+.contact-info-col p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yellow-dark);
+}
+
+.contact-info-text h4 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.contact-info-text p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 0;
+}
+
+.form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.form-control {
+  font-family: var(--font);
+  font-size: 0.92rem;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1.5px solid #eae6db;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-control:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(239, 169, 57, 0.12);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f6c66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 16px;
+  padding-right: 48px;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 16px 28px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-whatsapp::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-whatsapp:hover::after { left: 150%; }
+.btn-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(37,211,102,0.4);
+}
+
+.btn-whatsapp svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: var(--black);
+  color: var(--text-on-black);
+  padding: 0;
+}
+
+.footer-top {
+  padding: 72px 0 56px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer-brand-col {}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.footer-desc {
+  font-size: 0.84rem;
+  color: var(--text-on-black-muted);
+  line-height: 1.7;
+  max-width: 260px;
+  margin-bottom: 24px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-on-black-muted);
+  font-size: 0.85rem;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+  text-decoration: none;
+}
+
+.footer-social-link:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #171310;
+}
+
+.footer-col h5 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-on-black-muted);
+  margin-bottom: 20px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col ul li a {
+  font-size: 0.88rem;
+  color: var(--text-on-black);
+  opacity: 0.7;
+  transition: opacity 0.2s, color 0.2s;
+  text-decoration: none;
+}
+
+.footer-col ul li a:hover {
+  opacity: 1;
+  color: var(--yellow);
+}
+
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: var(--text-on-black-muted);
+}
+
+.footer-powered {
+  font-size: 0.78rem;
+  color: var(--text-on-black-muted);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.footer-nav a:hover {
+  color: var(--black);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ================= RESPONSIVE ================= */
+/* Tablets & Laptops */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+  
+  .about-grid-3col {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-col-center {
+    order: -1;
+  }
+  .about-image-tall {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .why-box {
+    padding: 40px 32px;
+  }
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .faq-box {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 32px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 16px 0;
+  }
+  
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+  }
+  
+  .nav-toggle span {
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transition: all 0.3s ease;
+  }
+
+  .site-header.scrolled .nav-toggle span {
+    background: var(--black);
+  }
+
+  /* When menu is open, make hamburger cross */
+  .site-header.menu-open .nav-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .site-header.menu-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  .site-header.menu-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--black);
+    padding: 100px 40px 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1050;
+  }
+
+  .main-nav.open {
+    right: 0;
+  }
+
+  .main-nav a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    width: 100%;
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: var(--yellow);
+  }
+
+  .header-actions .btn {
+    display: none; /* Hide header cta on small mobiles to save space */
+  }
+
+  .hero-heading {
+    font-size: clamp(2.0rem, 8vw, 3.2rem);
+  }
+
+  .hero-btn-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .hero-btn-row .btn {
+    width: 100%;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">
+      <span class="logo-dots">
+        <span class="dot dot-blue"></span>
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </span>
+      <span class="logo-text">C&amp;A</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Team</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#faq">Blog</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#contact" class="btn btn-yellow header-cta">Contact</a>
+      <!-- Mobile Navigation Toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-image-container" data-aos="fade-in">
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=90" alt="Construction worker on site">
+
+        <!-- Overlay: heading + buttons centered on image -->
+        <div class="hero-overlay">
+          <h1 class="hero-heading" data-aos="fade-up" data-aos-delay="100">
+            <span class="accent">Creating</span> a Brighter Future<br>
+            Starting <span class="accent">Today</span>
+          </h1>
+          <div class="hero-btn-row" data-aos="fade-up" data-aos-delay="200">
+            <a href="#contact" class="btn btn-yellow">Build</a>
+            <a href="#about" class="btn btn-outline">About Us</a>
+          </div>
+        </div>
+
+    <!-- Bottom-Left Badge Pill -->
+    <div class="hero-badge-pill hero-badge-pill-left">
+      <div class="badge-flex">
+        <div class="avatar-group">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Team 1">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Team 2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Team 3">
+        </div>
+        <span>+1,500 Team Members</span>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ============ ABOUT / WHO WE ARE ============ -->
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="about-grid-3col">
+      <!-- Column 1: Who we are text — slide in from LEFT -->
+      <div class="about-col-left"
+           data-aos="fade-right"
+           data-aos-duration="1000"
+           data-aos-delay="0">
+        <span class="eyebrow-label">About Us</span>
+        <h2>Who we <span class="accent">are?</span></h2>
+        <p>At C&amp;A Construction, we pride ourselves on being a dynamic team of over 1,500 passionate professionals. Each individual contributes their unique talents and background, working collaboratively to engineer structures that meet the highest standards of safety, quality, and aesthetic beauty.</p>
+        
+        <!-- CEO Profile -->
+        <div class="ceo-profile">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="George Achio" class="ceo-avatar">
+          <div class="ceo-info">
+            <h4>George Achio</h4>
+            <p>CEO / Founder</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Center Tall Image — slide UP from bottom -->
+      <div class="about-col-center"
+           data-aos="fade-up"
+           data-aos-duration="1100"
+           data-aos-delay="150">
+        <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=900&q=80" alt="Worker on scaffold at construction site" class="about-image-tall">
+      </div>
+
+      <!-- Column 3: Mission & Vision — slide in from RIGHT -->
+      <div class="about-col-right"
+           data-aos="fade-left"
+           data-aos-duration="1000"
+           data-aos-delay="300">
+        <div class="about-card">
+          <span class="eyebrow-label">Our Mission</span>
+          <h3>Building with Trust</h3>
+          <p>We empower a diverse team of 1,500 passionate professionals who value safety, trust, and excellence. Our commitment to craftsmanship guarantees results that stand the test of time and meet your goals.</p>
+        </div>
+        <div class="about-card">
+          <span class="eyebrow-label">Our Vision</span>
+          <h3>A Connected Community</h3>
+          <p>We aim to create a vibrant community of 1,500 professionals who deliver building and design solutions that inspire growth, connection, and long-term sustainability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading" data-aos="fade-up">
+      <h2>Our <span class="accent">Services</span></h2>
+      <p>Our organization boasts a vibrant team of over 1,500 dedicated experts, each bringing unique talents and perspectives, together, we aim to deliver exceptional solutions tailored to our clients' diverse needs.</p>
+    </div>
+
+    <div class="services-carousel-wrapper">
+      <div class="services-carousel" id="servicesCarousel">
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="0">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" alt="Commercial Construction">
+          <span class="card-label">Commercial Construction</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=400&q=80" alt="Custom Building">
+          <span class="card-label">Custom Building</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=80" alt="Outdoor Design">
+          <span class="card-label">Outdoor Design</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80" alt="Interior Remodeling">
+          <span class="card-label">Interior Remodeling</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80" alt="Roofing Services">
+          <span class="card-label">Roofing Services</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&q=80" alt="Landscape Design">
+          <span class="card-label">Landscape Design</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" alt="Site Planning">
+          <span class="card-label">Site Planning</span>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80" alt="Luxury Homes">
+          <span class="card-label">Luxury Homes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why-choose">
+  <div class="container">
+    <div class="why-box" data-aos="fade-up">
+      <!-- Raised center tab -->
+      <div class="why-box-tab">
+        <h2>Why choose <span class="accent">C&amp;A?</span></h2>
+        <p>Our organization boasts a vibrant team of over 1,500 dedicated experts, each bringing unique talents and perspectives. Together, we aim to deliver exceptional solutions tailored to our clients' diverse needs.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Dynamic Team of Engineers</h3>
+          <p>Thinking for construction company means partnering with a dynamic team of over 1,500 skilled professionals, each contributing their own expertise and innovative ideas to every project.</p>
+        </div>
+        <div class="why-item">
+          <h3>Top Quality Buildings</h3>
+          <p>When you select our construction company, you gain access to a vibrant workforce of more than 1,500 dedicated specialists, all of whom bring diverse skills and insights to the table.</p>
+        </div>
+        <div class="why-item">
+          <h3>Best Tools On the Market</h3>
+          <p>Opting for our construction company means collaborating with a passionate team of over 1,500 committed experts, each offering unique abilities and perspectives that enhance our projects.</p>
+        </div>
+      </div>
+
+      <!-- Custom Why Choose Bottom Cutout -->
+      <div class="why-footer">
+        <a href="#contact" class="btn btn-yellow why-footer-btn">Start A Project</a>
+        <span class="why-footer-text">We are the leading company in the market, providing outstanding services.</span>
+      </div>
+      
+      <div class="why-box-spacer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-heading" data-aos="fade-up">
+      <span class="eyebrow-label">Our Portfolio</span>
+      <h2>Latest <span class="accent">Projects</span></h2>
+      <p>We take complete care and pride in every project we take on, showcasing the results of our craftsmanship and dedication to excellence.</p>
+    </div>
+
+    <div class="hover-expand-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="he-card">
+        <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80" alt="House Renovation">
+        <div class="he-card-overlay"></div>
+        <div class="he-caption">House Renovation</div>
+      </div>
+      <div class="he-card">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Modern Interiors">
+        <div class="he-card-overlay"></div>
+        <div class="he-caption">Modern Interiors</div>
+      </div>
+      <div class="he-card">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Office Corridor">
+        <div class="he-card-overlay"></div>
+        <div class="he-caption">Office Corridor</div>
+      </div>
+      <div class="he-card">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Landscape Design">
+        <div class="he-card-overlay"></div>
+        <div class="he-caption">Landscape Design</div>
+      </div>
+      <div class="he-card">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Luxury Homes">
+        <div class="he-card-overlay"></div>
+        <div class="he-caption">Luxury Homes</div>
+      </div>
+    </div>
+
+    <div class="portfolio-cta" data-aos="fade-up">
+      <a href="#portfolio" class="btn btn-yellow">See All Projects Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-box" data-aos="fade-up">
+
+      <!-- Left: heading + intro -->
+      <div class="faq-left">
+        <span class="eyebrow-label light">FAQs</span>
+        <h2>Frequently Asked <span class="accent">Questions</span></h2>
+        <p>Everything you need to know about working with C&amp;A Construction.</p>
+        <a href="#contact" class="btn btn-yellow faq-btn">Contact Us</a>
+      </div>
+
+      <!-- Right: clean numbered accordion -->
+      <div class="faq-right" data-aos="fade-left" data-aos-delay="100">
+        <div class="faq-item open">
+          <button class="faq-question">
+            <span class="faq-q-num">01</span>
+            <span class="faq-q-text">What qualifications do your team members have?</span>
+            <span class="faq-icon-box">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Every member of our team is licensed, insured and trained to the highest industry standards, with many holding specialist certifications in their trade.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span class="faq-q-num">02</span>
+            <span class="faq-q-text">How does your team ensure project quality?</span>
+            <span class="faq-icon-box">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We follow strict quality checkpoints at every stage of the build, from materials sourcing to final inspection, so nothing is left to chance.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span class="faq-q-num">03</span>
+            <span class="faq-q-text">What types of structures does your team specialize in?</span>
+            <span class="faq-icon-box">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>From industrial facilities to residential renovations and interior remodeling, our team covers a wide range of construction disciplines.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span class="faq-q-num">04</span>
+            <span class="faq-q-text">How does your team contribute to business success?</span>
+            <span class="faq-icon-box">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our engineers and project managers work hand in hand with clients to keep every project on time, on budget, and built to last.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span class="faq-q-num">05</span>
+            <span class="faq-q-text">What role does teamwork play in your innovation?</span>
+            <span class="faq-icon-box">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Collaboration across every specialty allows us to solve challenges creatively and deliver innovative solutions on every project.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT FORM SECTION ============ -->
+<section class="contact-form-section" id="contact">
+  <div class="container">
+    <div class="contact-card" data-aos="fade-up">
+      <div class="contact-info-col">
+        <span class="eyebrow-label">Get in Touch</span>
+        <h2>Start Your <span class="accent">Project Today</span></h2>
+        <p>Fill out the form to share details about your construction or renovation needs. Your details will be instantly sent to our project administrator via WhatsApp for a quick response!</p>
+        
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h4>Email Address</h4>
+              <p>admin@candaconstruction.com</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h4>WhatsApp Contact</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-col">
+        <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="clientName">Full Name</label>
+            <input type="text" id="clientName" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="clientPhone">Phone Number</label>
+            <input type="tel" id="clientPhone" class="form-control" placeholder="Enter your phone number" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="projectType">Project Type</label>
+            <select id="projectType" class="form-control" required>
+              <option value="" disabled selected>Select project type</option>
+              <option value="Commercial Construction">Commercial Construction</option>
+              <option value="Custom Building">Custom Building</option>
+              <option value="Outdoor Design">Outdoor Design</option>
+              <option value="Interior Remodeling">Interior Remodeling</option>
+              <option value="Roofing Services">Roofing Services</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label class="form-label" for="clientMessage">Project Details / Message</label>
+            <textarea id="clientMessage" class="form-control" placeholder="Describe your project requirements..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp w-100">
+            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.731-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.388 1.981 13.93 1.018 12.007 1.018c-5.442 0-9.866 4.372-9.87 9.802 0 1.514.428 2.99 1.24 4.321l-.988 3.613 3.658-.96zM15.86 11.23c-.22-.11-1.299-.64-1.5-.714-.201-.073-.347-.11-.493.11-.147.22-.566.714-.695.86-.128.147-.257.166-.477.056-.22-.11-.926-.341-1.766-1.089-.652-.582-1.093-1.302-1.22-1.522-.128-.22-.014-.34.096-.45.099-.1.22-.256.33-.385.11-.128.147-.22.22-.366.073-.147.036-.275-.018-.385-.055-.11-.493-1.187-.676-1.625-.178-.429-.356-.37-.493-.377h-.42c-.147 0-.385.055-.586.275-.201.22-.769.75-.769 1.83 0 1.08.788 2.126.897 2.272.11.147 1.55 2.366 3.754 3.32.524.227.934.362 1.253.464.526.167 1.004.143 1.382.087.42-.062 1.299-.53 1.482-1.042.183-.512.183-.952.128-1.043-.055-.09-.201-.147-.42-.257z"/></svg>
+            Send Inquiry via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <!-- Top grid -->
+    <div class="footer-top">
+      <!-- Brand column -->
+      <div class="footer-brand-col">
+        <a href="#home" class="footer-logo">
+          <span class="logo-dots">
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </span>
+          C&amp;A
+        </a>
+        <p class="footer-desc">Building the future of India with world-class construction, craftsmanship, and 1,500+ passionate professionals.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163A11.94 11.94 0 010 12.006C.002 5.372 5.373 0 12 0s12 5.372 12 12-.002 6.027-1.744 8.438L24 24l-6.163-1.687A11.953 11.953 0 0112 24c-6.627 0-12-5.373-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#portfolio">Projects</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Commercial Build</a></li>
+          <li><a href="#services">Interior Design</a></li>
+          <li><a href="#services">Roofing</a></li>
+          <li><a href="#services">Site Planning</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:admin@candaconstruction.com">admin@candaconstruction.com</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="#contact">Send Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 C&amp;A Construction. All Rights Reserved.</span>
+      <span class="footer-powered">Powered by  TS dev</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // AOS init
+  if (window.AOS) {
+    AOS.init({
+      duration: 900,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 80,
+      delay: 0
+    });
+  }
+
+  // Mobile nav toggle
+  var toggle = document.getElementById('navToggle');
+  var navPanel = document.getElementById('mainNav');
+  var header = document.querySelector('.site-header');
+  if (toggle && navPanel) {
+    toggle.addEventListener('click', function () {
+      navPanel.classList.toggle('open');
+      header.classList.toggle('menu-open');
+    });
+    navPanel.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navPanel.classList.remove('open');
+        header.classList.remove('menu-open');
+      });
+    });
+  }
+
+  // FAQ accordion
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    var question = item.querySelector('.faq-question');
+    question.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function (i) { i.classList.remove('open'); });
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    });
+  });
+
+  // Sticky header transition on scroll
+  var header = document.querySelector('.site-header');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+});
+
+// WhatsApp Form Handler
+function sendWhatsApp(event) {
+  event.preventDefault();
+  var adminPhone = "919876543210"; // Configure WhatsApp admin phone number here
+  
+  var name = document.getElementById('clientName').value.trim();
+  var phone = document.getElementById('clientPhone').value.trim();
+  var type = document.getElementById('projectType').value;
+  var message = document.getElementById('clientMessage').value.trim();
+  
+  if(!name || !phone || !type || !message) {
+    alert("Please fill in all fields before sending.");
+    return;
+  }
+  
+  var template = "Hello C&A Construction,\n\n" +
+                 "I'd like to make a project inquiry:\n\n" +
+                 "👷‍♂️ *Name:* " + name + "\n" +
+                 "📞 *Phone:* " + phone + "\n" +
+                 "📐 *Project Type:* " + type + "\n" +
+                 "📝 *Details:* " + message;
+                 
+  var encodedMessage = encodeURIComponent(template);
+  var whatsappUrl = "https://wa.me/" + adminPhone + "?text=" + encodedMessage;
+  
+  window.open(whatsappUrl, '_blank');
+}
+// Scroll handler — add scrolled class to header after hero
+(function() {
+  const header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
+
