@@ -1099,6 +1099,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
   background: var(--bg);
   color: var(--text);
   outline: none;
+  width: 100%;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -1308,11 +1309,41 @@ textarea.form-control {
   }
 
   .why-box {
-    padding: 40px 32px;
+    padding: 56px 32px 48px;
+    margin-top: 40px;
+  }
+  .why-box-tab {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    padding: 0 0 32px 0;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .why-box-tab::before,
+  .why-box-tab::after {
+    display: none;
   }
   .why-grid {
+    padding-top: 32px;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+    margin-bottom: 32px;
+  }
+  .why-footer {
+    position: static;
+    border-radius: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+  }
+  .why-footer::before,
+  .why-footer::after {
+    display: none;
+  }
+  .why-footer-text {
+    color: var(--text-on-black-muted);
   }
 
   .faq-box {
@@ -1650,28 +1681,28 @@ textarea.form-control {
       <p>We take complete care and pride in every project we take on, showcasing the results of our craftsmanship and dedication to excellence.</p>
     </div>
 
-    <div class="hover-expand-grid" data-aos="fade-up" data-aos-delay="100">
-      <div class="he-card">
+    <div class="hover-expand-grid">
+      <div class="he-card" data-aos="fade-up" data-aos-delay="50">
         <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80" alt="House Renovation">
         <div class="he-card-overlay"></div>
         <div class="he-caption">House Renovation</div>
       </div>
-      <div class="he-card">
+      <div class="he-card" data-aos="fade-up" data-aos-delay="150">
         <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Modern Interiors">
         <div class="he-card-overlay"></div>
         <div class="he-caption">Modern Interiors</div>
       </div>
-      <div class="he-card">
+      <div class="he-card" data-aos="fade-up" data-aos-delay="250">
         <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Office Corridor">
         <div class="he-card-overlay"></div>
         <div class="he-caption">Office Corridor</div>
       </div>
-      <div class="he-card">
+      <div class="he-card" data-aos="fade-up" data-aos-delay="350">
         <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Landscape Design">
         <div class="he-card-overlay"></div>
         <div class="he-caption">Landscape Design</div>
       </div>
-      <div class="he-card">
+      <div class="he-card" data-aos="fade-up" data-aos-delay="450">
         <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Luxury Homes">
         <div class="he-card-overlay"></div>
         <div class="he-caption">Luxury Homes</div>
